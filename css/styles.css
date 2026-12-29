@@ -15,7 +15,7 @@
 }
 
 :root {
-  /* 1. Color. */
+  /* 1. Color */
   --blanco: #fbfaf9;
   --negro: #1c1a19;
   --gris: #625d5a;
@@ -31,7 +31,7 @@
   --t-base: 1.125rem;
   --t-medio: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   --t-grande: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
-  --t-enorme: clamp(2.75rem, 1.2rem + 6.4vw, 7rem);
+  --t-enorme: clamp(2.75rem, 1.4rem + 5vw, 6rem);
 
   /* 3. Espacio */
   --margen: clamp(1.25rem, 4vw, 4rem);
@@ -144,7 +144,8 @@ a:hover {
 
 .encabezado nav {
   display: flex;
-  gap: 1.5rem;
+  gap: clamp(0.9rem, 4vw, 1.5rem);
+  white-space: nowrap;
 }
 
 .nombre {
@@ -171,11 +172,13 @@ a:hover {
   color: var(--blanco);
 }
 
-/* 6. Inicio */
+/* 6. Inicio: vista previa a la derecha, línea de tiempo abajo */
 .inicio {
   display: grid;
-  gap: 3rem;
-  padding: clamp(1.5rem, 4vw, 3rem) var(--margen) 0;
+}
+
+.presentacion {
+  padding: clamp(1.5rem, 4vw, 3rem) var(--margen) 3rem;
 }
 
 .inicio h1 {
@@ -197,21 +200,159 @@ a:hover {
   margin-top: 2rem;
 }
 
-/* El segundo cuadro es más chico: dos planos, no una grilla. */
-.cuadros {
+.visor {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  align-items: end;
+  grid-template-columns: minmax(0, 20rem);
+  place-content: center;
+  margin: 0;
+  padding: 2.5rem var(--margen) 1.5rem;
+  background: var(--rosa);
+}
+
+.visor video {
+  width: min(100%, 20rem);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.visor figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  font-size: var(--t-chico);
+}
+
+.visor button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.tira {
+  position: relative;
+  height: 5.5rem;
+  overflow: hidden;
+  background: var(--negro);
+}
+
+.fotogramas {
+  display: flex;
+  height: 100%;
+}
+
+/* Cada celda muestra un fotograma de la imagen con los 14. */
+.fotogramas span {
+  flex: 1;
+  background: url('../img/master-lab-tira.webp') calc(var(--i) / 13 * 100%) 25% / 1400% auto no-repeat;
+}
+
+.tira input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+}
+
+.tira input:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--blanco);
+}
+
+.tira input::-webkit-slider-thumb {
+  appearance: none;
+  width: 6px;
+  height: 5.5rem;
+  background: var(--naranja);
+}
+
+.tira input::-moz-range-thumb {
+  width: 6px;
+  height: 5.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--naranja);
+}
+
+/* 7. Proyectos */
+.proyectos {
+  padding-top: var(--seccion);
+}
+
+.proyectos > h2 {
+  padding: 0 var(--margen) 1rem;
+}
+
+.proyecto {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--margen);
+}
+
+.propio {
+  background: var(--rosa);
+}
+
+.datos h3 {
+  font: 600 var(--t-grande) / 1 var(--titulos);
+  letter-spacing: -0.03em;
+}
+
+.datos p {
+  max-width: 26rem;
+  margin: 1rem 0;
+}
+
+/* Las piezas comparten la base y conservan su formato real. */
+.piezas {
+  display: flex;
+  align-items: flex-end;
   gap: 0.75rem;
 }
 
-/* 7. Cuadro 9:16, la unidad visual del sitio */
-.cuadro {
+.pieza {
+  flex: 9 1 0; /* El ancho sale del formato: todas usan la misma escala. */
+  min-width: 0;
   aspect-ratio: 9 / 16;
-  display: grid;
-  place-items: center;
   overflow: hidden;
+}
+
+.retrato {
+  aspect-ratio: 4 / 5;
+}
+
+.cuadrada {
+  aspect-ratio: 1;
+}
+
+.chica {
+  flex-grow: 6;
+}
+
+.pieza span {
+  display: block;
+  padding: 0.625rem 0.75rem;
   font-size: var(--t-chico);
+  line-height: 1.25;
+}
+
+.pieza img,
+.pieza video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .rosa {
@@ -222,22 +363,84 @@ a:hover {
   background: var(--verde);
 }
 
-.cuadro video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.blanco {
+  background: var(--blanco);
 }
 
-/* 8. Trayectoria: línea de tiempo de un editor de video.
-   Cada elemento recibe --desde y --hasta en años decimales desde el HTML. */
-.trayectoria {
+/* 8. Servicios: el video ocupa el lugar principal */
+.servicios {
   padding: var(--seccion) var(--margen);
 }
 
-.trayectoria h2 {
-  max-width: 20ch;
+.servicio-video {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--verde);
 }
 
+.servicio-video h3 {
+  font: 600 clamp(4.5rem, 17vw, 15rem) / 0.8 var(--titulos);
+  letter-spacing: -0.05em;
+}
+
+.servicio-video p {
+  max-width: 24rem;
+  font-size: var(--t-medio);
+  line-height: 1.4;
+}
+
+.servicio-video ul {
+  margin: 1.5rem 0 2rem;
+}
+
+.servicio-video li {
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--negro);
+}
+
+.servicios-resto {
+  display: grid;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.servicios-resto h3 {
+  font: 600 var(--t-medio) / 1.2 var(--titulos);
+}
+
+.servicios-resto p {
+  max-width: 32rem;
+  margin: 0.75rem 0 1rem;
+}
+
+/* 9. Sobre mí */
+.sobre-mi {
+  padding: 0 var(--margen) var(--seccion);
+}
+
+.historia {
+  display: grid;
+  gap: 2rem;
+}
+
+.historia img {
+  width: min(100%, 26rem);
+  height: auto;
+}
+
+.historia h2 {
+  max-width: 18ch;
+}
+
+.historia p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+}
+
+/* 10. Línea de tiempo de la trayectoria.
+   Cada elemento recibe --desde y --hasta en años decimales desde el HTML. */
 .linea {
   --inicio: 2019.5;
   --hoy: 2027; /* main.js lo reemplaza por la fecha actual */
@@ -322,7 +525,19 @@ a:hover {
   font: 600 var(--t-medio) / 1.3 var(--titulos);
 }
 
-/* 9. Contacto */
+/* Los clips se dibujan una vez, al llegar a la sección. */
+@media (prefers-reduced-motion: no-preference) {
+  .linea.en-espera .pista li::after {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .linea .pista li::after {
+    clip-path: inset(0);
+    transition: clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* 11. Contacto */
 .contacto {
   padding: var(--seccion) var(--margen);
   background: var(--rosa);
@@ -341,26 +556,82 @@ a:hover {
   margin-top: 3rem;
 }
 
-/* 10. Pantallas */
+/* 12. Pantallas */
 @media (max-width: 40rem) {
-  .regla span:nth-child(even) {
+  .regla span:nth-child(even),
+  .fotogramas span:nth-child(even) {
     display: none;
+  }
+
+  .encabezado nav {
+    font-size: 1rem;
+  }
+
+  .tira,
+  .tira input::-webkit-slider-thumb {
+    height: 4.5rem;
+  }
+
+  .pieza span {
+    padding: 0.5rem;
+    font-size: 0.8125rem;
   }
 }
 
 @media (min-width: 60rem) {
+  /* El rosa sube por detrás del menú hasta el borde de la pantalla. */
+  .encabezado {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+  }
+
   .inicio {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
+    grid-template: 1fr auto / minmax(0, 1.55fr) minmax(0, 1fr);
+    min-height: min(100svh, 62rem);
   }
 
   .presentacion {
     align-self: center;
+    padding-block: 6rem 3rem;
   }
 
-  .cuadros {
-    width: 100%;
-    max-width: 34rem;
-    justify-self: end;
+  .visor {
+    grid-template-columns: auto;
+    padding-block: 5.5rem 1rem;
+  }
+
+  .visor video {
+    width: auto;
+    height: min(calc(100svh - 16rem), 42rem);
+    min-height: 24rem;
+  }
+
+  .tira {
+    grid-column: 1 / -1;
+  }
+
+  .proyecto {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: end;
+  }
+
+  .piezas {
+    max-width: 58rem;
+  }
+
+  .servicio-video {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .servicios-resto {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .historia {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
   }
 }

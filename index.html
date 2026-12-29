@@ -25,12 +25,14 @@
       <a class="nombre" href="./">Camila Villarroel</a>
       <nav aria-label="Principal">
         <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sobre-mi">Sobre mí</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </header>
 
     <main id="contenido">
-      <!-- 1. Inicio -->
+      <!-- 1. Inicio: vista previa y línea de tiempo, como en un editor de video -->
       <section class="inicio">
         <div class="presentacion">
           <h1>Filmo, edito y publico contenido para tu negocio</h1>
@@ -44,19 +46,159 @@
           </div>
         </div>
 
-        <!-- Para poner un reel, reemplazar el <p> de cada cuadro por:
-             <video src="videos/nombre.mp4" poster="img/nombre.webp" aria-label="Qué se ve en el video"
-                    controls muted playsinline preload="none"></video> -->
-        <div class="cuadros">
-          <div class="cuadro rosa"><p>Acá va un reel</p></div>
-          <div class="cuadro verde"><p>Acá va un reel</p></div>
+        <figure class="visor">
+          <video
+            id="reel"
+            src="videos/master-lab-dia-del-fotografo.mp4"
+            poster="img/master-lab-portada.webp"
+            aria-label="Reel de Master Lab por el Día del Fotógrafo: un presentador recorre el local y anuncia un concurso"
+            width="576" height="1024"
+            muted loop playsinline preload="metadata"
+          ></video>
+          <figcaption>
+            <span>Reel para Master Lab</span>
+            <button type="button" id="reel-pausa" hidden>Reproducir</button>
+          </figcaption>
+        </figure>
+
+        <!-- main.js arma acá los fotogramas -->
+        <div class="tira" hidden>
+          <div class="fotogramas" aria-hidden="true"></div>
+          <input type="range" id="reel-posicion" min="0" max="1000" value="0" aria-label="Recorrer el reel" />
         </div>
       </section>
 
-      <!-- 2. Trayectoria. --desde y --hasta son años decimales: 2026.5 es julio de 2026.
-           Sin --hasta, el proyecto sigue activo. -->
-      <section class="trayectoria" id="proyectos">
-        <h2>Empecé con mi propia marca. Desde 2023 trabajo para otras.</h2>
+      <!-- 2. Proyectos. Cada <li class="pieza"> de color es un lugar libre. Para llenarlo:
+           foto o diseño: <li class="pieza retrato"><img src="img/..." alt="Qué se ve" loading="lazy" /></li>
+           video: copiar el de Master Lab.
+           Formatos: vertical (9:16), retrato (4:5), cuadrada (1:1). -->
+      <section class="proyectos" id="proyectos">
+        <h2>Proyectos</h2>
+
+        <article class="proyecto" id="master-lab">
+          <div class="datos">
+            <h3>Master Lab</h3>
+            <p>Laboratorio fotográfico<br />Desde julio de 2026</p>
+            <p>Filmación, diseños y testimonios.</p>
+            <a href="https://www.instagram.com/masterlab.sf/">@masterlab.sf</a>
+          </div>
+          <ul class="piezas">
+            <li class="pieza vertical">
+              <video
+                src="videos/master-lab-dia-del-fotografo.mp4"
+                poster="img/master-lab-concurso.webp"
+                aria-label="Reel de Master Lab: un presentador anuncia el concurso por el Día del Fotógrafo"
+                controls muted playsinline preload="none"
+              ></video>
+            </li>
+            <li class="pieza retrato verde"><span>Publicación</span></li>
+            <li class="pieza vertical chica rosa"><span>Historia</span></li>
+          </ul>
+        </article>
+
+        <article class="proyecto propio" id="kadmel">
+          <div class="datos">
+            <h3>Kadmel</h3>
+            <p>Indumentaria vintage y circular<br />Desde finales de 2019</p>
+            <p>Mi propia marca. Acá empecé a trabajar con redes.</p>
+            <a href="https://www.instagram.com/kadmel.sf/">@kadmel.sf</a>
+          </div>
+          <ul class="piezas">
+            <li class="pieza retrato blanco"><span>Foto</span></li>
+            <li class="pieza vertical verde"><span>Reel</span></li>
+            <li class="pieza cuadrada blanco"><span>Publicación</span></li>
+          </ul>
+        </article>
+
+        <!-- IORL: avisar antes de publicar cada pieza. Usuario de Instagram a confirmar. -->
+        <article class="proyecto" id="iorl">
+          <div class="datos">
+            <h3>IORL</h3>
+            <p>Clínica de otorrinolaringología<br />Desde 2025</p>
+            <p>Filmación, diseños y testimonios.</p>
+            <a href="https://www.instagram.com/iorlsantafe/">@iorlsantafe</a>
+          </div>
+          <ul class="piezas">
+            <li class="pieza vertical verde"><span>Testimonio en video</span></li>
+            <li class="pieza retrato rosa"><span>Carrusel</span></li>
+            <li class="pieza retrato rosa"><span>Carrusel</span></li>
+          </ul>
+        </article>
+
+        <!-- Vinopolis: no agregar piezas hasta tener la autorización. -->
+        <article class="proyecto" id="vinopolis">
+          <div class="datos">
+            <h3>Vinopolis</h3>
+            <p>Vinoteca<br />2023 a 2026</p>
+            <p>Filmación, diseños y testimonios.</p>
+            <a href="https://www.instagram.com/vinopolisdelicatessen/">@vinopolisdelicatessen</a>
+          </div>
+          <ul class="piezas">
+            <li class="pieza cuadrada rosa"><span>Publicación</span></li>
+            <li class="pieza vertical verde"><span>Reel</span></li>
+            <li class="pieza vertical chica verde"><span>Historia</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- 3. Servicios -->
+      <section class="servicios" id="servicios">
+        <h2>Qué puedo hacer por vos</h2>
+
+        <div class="servicio-video">
+          <h3>Video</h3>
+          <div>
+            <p>Voy a tu negocio, filmo y te entrego el video listo para publicar.</p>
+            <ul>
+              <li>Filmación</li>
+              <li>Edición de reels y videos cortos</li>
+              <li>Testimonios de clientes</li>
+            </ul>
+            <a class="boton" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20video%20para%20">Consultar por un video</a>
+          </div>
+        </div>
+
+        <div class="servicios-resto">
+          <div>
+            <h3>Tus redes, todos los meses</h3>
+            <p>
+              Armo el calendario, diseño las publicaciones e historias, escribo los textos, publico,
+              respondo mensajes y reviso las estadísticas.
+            </p>
+            <a href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20el%20plan%20mensual%20para%20">Consultar por un plan mensual</a>
+          </div>
+          <div>
+            <h3>Trabajos por encargo</h3>
+            <p>
+              ¿Ya tenés las filmaciones? Te edito el video a distancia. También diseño flyers,
+              historias y piezas para redes.
+            </p>
+            <a href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20trabajo%20puntual%3A%20">Consultar por un trabajo</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Sobre mí. En la línea de tiempo, --desde y --hasta son años decimales:
+           2026.5 es julio de 2026. Sin --hasta, el proyecto sigue activo. -->
+      <section class="sobre-mi" id="sobre-mi">
+        <div class="historia">
+          <img
+            src="img/camila.webp" width="600" height="750" loading="lazy"
+            alt="Camila sentada frente a un micrófono, con anteojos y camisa azul, junto a una notebook"
+          />
+          <div>
+            <h2>Empecé con mi propia marca. Desde 2023 trabajo para otras.</h2>
+            <p>
+              A finales de 2019 arranqué con Kadmel, mi emprendimiento de indumentaria vintage y
+              circular. Fue mi primera experiencia con redes.
+            </p>
+            <p>
+              Después empecé a hacerlo para otros negocios: una vinoteca, una clínica y un laboratorio
+              fotográfico. Me ocupo de planificar, diseñar y publicar, pero lo que más me distingue es
+              el video.
+            </p>
+          </div>
+        </div>
 
         <div class="linea">
           <div class="regla" aria-hidden="true">

@@ -2,7 +2,7 @@
 
 Sitio de Camila Villarroel, creadora audiovisual y community manager en Santa Fe. Su objetivo es conseguir clientes nuevos mostrando trabajo real.
 
-**Estado:** borrador 0.1. Están el inicio, la trayectoria y el contacto. Faltan la galería, los servicios y "Sobre mí". Los textos son provisorios.
+**Estado:** borrador 0.2. Están todas las secciones. En Proyectos, los bloques de color son lugares libres para material. Los textos son provisorios.
 
 HTML y CSS, sin dependencias ni compilación. Para verlo, abrir `index.html` en el navegador o usar Live Server.
 
@@ -32,7 +32,7 @@ Queda en https://ilan-py.github.io/portfolio-camilav/ y se actualiza con cada pu
 ```
 index.html      La página y sus contenidos
 css/styles.css  Tokens de diseño y estilos
-js/main.js      Fecha actual de la línea de tiempo
+js/main.js      Reel del inicio y línea de tiempo
 fonts/          Funnel Display y Funnel Sans (licencia OFL)
 img/, videos/   Material autorizado
 ```
