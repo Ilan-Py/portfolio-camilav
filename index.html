@@ -16,10 +16,26 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Al cambiar el CSS o el JS, subir el número de ?v= para que nadie vea la versión vieja -->
-    <link rel="stylesheet" href="css/styles.css?v=3" />
-    <script src="js/main.js?v=3" defer></script>
+    <link rel="stylesheet" href="css/styles.css?v=6" />
+    <script src="js/main.js?v=5" defer></script>
   </head>
   <body>
+    <!-- Íconos: se usan con <svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg> -->
+    <svg hidden>
+      <symbol id="icono-mensaje" viewBox="0 0 24 24">
+        <path d="M3 4h18v13H11l-5 4v-4H3z" />
+        <path d="M7.5 9h9M7.5 12.5h6" />
+      </symbol>
+      <symbol id="icono-camara" viewBox="0 0 24 24">
+        <path d="M3 7h4.5l2-3h5l2 3H21v13H3z" />
+        <circle cx="12" cy="13" r="3.75" />
+      </symbol>
+      <symbol id="icono-correo" viewBox="0 0 24 24">
+        <path d="M3 5h18v14H3z" />
+        <path d="m3 6.5 9 7 9-7" />
+      </symbol>
+    </svg>
+
     <a class="saltar" href="#contenido">Ir al contenido</a>
 
     <header class="encabezado">
@@ -42,7 +58,7 @@
             profesionales y emprendimientos que quieren estar en redes y no saben por dónde empezar.
           </p>
           <div class="acciones">
-            <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20">Escribime por WhatsApp</a>
+            <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Escribime por WhatsApp</a>
             <a class="boton" href="#proyectos">Ver proyectos</a>
           </div>
         </div>
@@ -50,15 +66,18 @@
         <figure class="visor">
           <video
             id="reel"
-            src="videos/master-lab-dia-del-fotografo.mp4"
-            poster="img/master-lab-portada.webp"
+            src="videos/master-lab-dia-del-fotografo.mp4?v=3"
+            poster="img/master-lab-portada.webp?v=2"
             aria-label="Reel de Master Lab por el Día del Fotógrafo: un presentador recorre el local y anuncia un concurso"
             width="576" height="1024"
             muted loop playsinline preload="metadata"
           ></video>
           <figcaption>
             <span>Reel para Master Lab</span>
-            <button type="button" id="reel-pausa" hidden>Reproducir</button>
+            <span class="controles" hidden>
+              <button type="button" id="reel-sonido">Activar sonido</button>
+              <button type="button" id="reel-pausa">Reproducir</button>
+            </span>
           </figcaption>
         </figure>
 
@@ -81,19 +100,33 @@
             <h3>Master Lab</h3>
             <p>Laboratorio fotográfico<br />Desde julio de 2026</p>
             <p>Filmación, diseños y testimonios.</p>
-            <a href="https://www.instagram.com/masterlab.sf/">@masterlab.sf</a>
+            <a class="con-icono" href="https://www.instagram.com/masterlab.sf/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@masterlab.sf</span></a>
           </div>
-          <ul class="piezas">
+          <ul class="piezas con-material">
             <li class="pieza vertical">
               <video
-                src="videos/master-lab-dia-del-fotografo.mp4"
-                poster="img/master-lab-concurso.webp"
-                aria-label="Reel de Master Lab: un presentador anuncia el concurso por el Día del Fotógrafo"
-                controls muted playsinline preload="none"
+                src="videos/master-lab-regalo-para-mama.mp4"
+                poster="img/master-lab-regalo-para-mama.webp"
+                aria-label="Reel de Master Lab: ideas de regalo para el Día de la Madre"
+                controls playsinline preload="none"
               ></video>
             </li>
-            <li class="pieza retrato verde"><span>Publicación</span></li>
-            <li class="pieza vertical chica rosa"><span>Historia</span></li>
+            <li class="pieza retrato">
+              <div class="carrusel" tabindex="0" role="group" aria-label="Carrusel de Master Lab sobre restauración de fotos">
+                <img src="img/master-lab-carrusel-1.webp" alt="Antes y después de una foto familiar rota: “Llegan los primeros besos”" loading="lazy" />
+                <img src="img/master-lab-carrusel-2.webp" alt="Foto de una abuela con su nieta y un bebé, antes y después de restaurarla" loading="lazy" />
+                <img src="img/master-lab-carrusel-3.webp" alt="Foto de una familia con dos hijas, antes y después de restaurarla" loading="lazy" />
+                <img src="img/master-lab-carrusel-4.webp" alt="Cierre: Master Lab restaura fotos rotas o descoloridas" loading="lazy" />
+              </div>
+            </li>
+            <li class="pieza vertical">
+              <video
+                src="videos/master-lab-dia-del-fotografo.mp4?v=3"
+                poster="img/master-lab-concurso.webp?v=2"
+                aria-label="Reel de Master Lab: concurso por el Día del Fotógrafo"
+                controls playsinline preload="none"
+              ></video>
+            </li>
           </ul>
         </article>
 
@@ -102,7 +135,7 @@
             <h3>Kadmel</h3>
             <p>Indumentaria vintage y circular<br />Desde finales de 2019</p>
             <p>Mi propia marca. Acá empecé a trabajar con redes.</p>
-            <a href="https://www.instagram.com/kadmel.sf/">@kadmel.sf</a>
+            <a class="con-icono" href="https://www.instagram.com/kadmel.sf/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@kadmel.sf</span></a>
           </div>
           <ul class="piezas">
             <li class="pieza retrato blanco"><span>Foto</span></li>
@@ -111,18 +144,39 @@
           </ul>
         </article>
 
-        <!-- IORL: avisar antes de publicar cada pieza. Usuario de Instagram a confirmar. -->
         <article class="proyecto" id="iorl">
           <div class="datos">
             <h3>IORL</h3>
             <p>Clínica de otorrinolaringología<br />Desde 2025</p>
             <p>Filmación, diseños y testimonios.</p>
-            <a href="https://www.instagram.com/iorlsantafe/">@iorlsantafe</a>
+            <a class="con-icono" href="https://www.instagram.com/iorlsantafe/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@iorlsantafe</span></a>
           </div>
-          <ul class="piezas">
-            <li class="pieza vertical verde"><span>Testimonio en video</span></li>
-            <li class="pieza retrato rosa"><span>Carrusel</span></li>
-            <li class="pieza retrato rosa"><span>Carrusel</span></li>
+          <ul class="piezas con-material">
+            <li class="pieza vertical">
+              <video
+                src="videos/iorl-uso-del-hisopo.mp4"
+                poster="img/iorl-uso-del-hisopo.webp"
+                aria-label="Reel de IORL: una médica explica por qué no usar hisopos en el oído"
+                controls playsinline preload="none"
+              ></video>
+            </li>
+            <li class="pieza cuadrada">
+              <div class="carrusel" tabindex="0" role="group" aria-label="Carrusel de IORL sobre mitos de la congestión nasal">
+                <img src="img/iorl-carrusel-1.webp" alt="Mitos sobre la congestión nasal" loading="lazy" />
+                <img src="img/iorl-carrusel-2.webp" alt="Mito: si tengo la nariz tapada es un resfrío. Verdad: también puede ser alergia, sinusitis u otra afección" loading="lazy" />
+                <img src="img/iorl-carrusel-3.webp" alt="Mito: las gotas se pueden usar sin límite. Verdad: el uso excesivo puede empeorar la congestión" loading="lazy" />
+                <img src="img/iorl-carrusel-4.webp" alt="Mito: la congestión desaparece sola. Verdad: si persiste, hay que consultar" loading="lazy" />
+                <img src="img/iorl-carrusel-5.webp" alt="Cierre: no te autodiagnostiques, agendá una cita" loading="lazy" />
+              </div>
+            </li>
+            <li class="pieza vertical">
+              <video
+                src="videos/iorl-no-escuchas-bien.mp4"
+                poster="img/iorl-no-escuchas-bien.webp"
+                aria-label="Reel de IORL: una médica explica qué es la hipoacusia"
+                controls playsinline preload="none"
+              ></video>
+            </li>
           </ul>
         </article>
 
@@ -132,7 +186,7 @@
             <h3>Vinopolis</h3>
             <p>Vinoteca<br />2023 a 2026</p>
             <p>Filmación, diseños y testimonios.</p>
-            <a href="https://www.instagram.com/vinopolisdelicatessen/">@vinopolisdelicatessen</a>
+            <a class="con-icono" href="https://www.instagram.com/vinopolisdelicatessen/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@vinopolisdelicatessen</span></a>
           </div>
           <ul class="piezas">
             <li class="pieza cuadrada rosa"><span>Publicación</span></li>
@@ -155,7 +209,7 @@
               <li>Edición de reels y videos cortos</li>
               <li>Testimonios de clientes</li>
             </ul>
-            <a class="boton" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20video%20para%20">Consultar por un video</a>
+            <a class="boton" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20video%20para%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Consultar por un video</a>
           </div>
         </div>
 
@@ -166,7 +220,7 @@
               Armo el calendario, diseño las publicaciones e historias, escribo los textos, publico,
               respondo mensajes y reviso las estadísticas.
             </p>
-            <a href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20el%20plan%20mensual%20para%20">Consultar por un plan mensual</a>
+            <a class="con-icono" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20el%20plan%20mensual%20para%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Consultar por un plan mensual</a>
           </div>
           <div>
             <h3>Trabajos por encargo</h3>
@@ -174,7 +228,7 @@
               ¿Ya tenés las filmaciones? Te edito el video a distancia. También diseño flyers,
               historias y piezas para redes.
             </p>
-            <a href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20trabajo%20puntual%3A%20">Consultar por un trabajo</a>
+            <a class="con-icono" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20trabajo%20puntual%3A%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Consultar por un trabajo</a>
           </div>
         </div>
       </section>
@@ -260,10 +314,26 @@
     <footer class="contacto" id="contacto">
       <h2>Contame qué necesitás</h2>
       <p>Un video, un diseño o alguien que se ocupe de tus redes todos los meses.</p>
-      <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20">Escribime por WhatsApp</a>
-      <ul>
-        <li><a href="https://www.instagram.com/camilavillarroel.cm/">@camilavillarroel.cm</a></li>
-        <li><a href="mailto:camilavillarroel316@gmail.com">camilavillarroel316@gmail.com</a></li>
+      <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Escribime por WhatsApp</a>
+      <ul class="vias">
+        <li>
+          <a href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20">
+            <svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>
+            <span>WhatsApp<strong>+54 342 548-8386</strong></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/camilavillarroel.cm/">
+            <svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg>
+            <span>Instagram<strong>@camilavillarroel.cm</strong></span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:camilavillarroel316@gmail.com">
+            <svg class="icono" aria-hidden="true"><use href="#icono-correo" /></svg>
+            <span>Correo<strong>camilavillarroel316@gmail.com</strong></span>
+          </a>
+        </li>
       </ul>
     </footer>
   </body>

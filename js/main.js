@@ -4,6 +4,7 @@ const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 1. Reel del inicio: la tira de fotogramas avanza con el video y permite recorrerlo
 const reel = document.querySelector('#reel');
+const sonido = document.querySelector('#reel-sonido');
 const pausa = document.querySelector('#reel-pausa');
 const tira = document.querySelector('.tira');
 const posicion = document.querySelector('#reel-posicion');
@@ -14,7 +15,7 @@ document.querySelector('.fotogramas').innerHTML = Array.from(
   (_, i) => `<span style="--i: ${i}"></span>`,
 ).join('');
 tira.hidden = false;
-pausa.hidden = false;
+document.querySelector('.controles').hidden = false;
 
 const seguirReel = () => {
   if (reel.duration) posicion.value = (reel.currentTime / reel.duration) * 1000;
@@ -27,6 +28,17 @@ reel.addEventListener('play', () => {
 });
 reel.addEventListener('pause', () => {
   pausa.textContent = 'Reproducir';
+});
+// Los navegadores solo permiten el arranque automático sin sonido: lo activa la persona.
+sonido.addEventListener('click', () => {
+  reel.muted = !reel.muted;
+  if (!reel.muted) {
+    reel.currentTime = 0;
+    reel.play();
+  }
+});
+reel.addEventListener('volumechange', () => {
+  sonido.textContent = reel.muted ? 'Activar sonido' : 'Silenciar';
 });
 pausa.addEventListener('click', () => (reel.paused ? reel.play() : reel.pause()));
 posicion.addEventListener('input', () => {
@@ -47,7 +59,49 @@ if (!sinMovimiento) {
   }).observe(reel);
 }
 
-// 2. Trayectoria: llega hasta la fecha de hoy y se dibuja al entrar en pantalla
+// 2. Un solo video a la vez
+document.addEventListener(
+  'play',
+  ({ target }) => {
+    document.querySelectorAll('video').forEach((video) => {
+      if (video !== target) video.pause();
+    });
+  },
+  true,
+);
+
+// 3. Carruseles: también se pueden deslizar con el dedo o con el teclado
+document.querySelectorAll('.carrusel').forEach((carrusel) => {
+  const total = carrusel.children.length;
+  const control = document.createElement('div');
+  control.className = 'pasar';
+  control.innerHTML = `
+    <button type="button" aria-label="Placa anterior"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+    <span class="cuenta"></span>
+    <button type="button" aria-label="Placa siguiente"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>`;
+  const [anterior, siguiente] = control.querySelectorAll('button');
+  const cuenta = control.querySelector('.cuenta');
+
+  const actual = () => Math.round(carrusel.scrollLeft / carrusel.clientWidth);
+  const actualizar = () => {
+    cuenta.textContent = `${actual() + 1}/${total}`;
+    anterior.disabled = actual() === 0;
+    siguiente.disabled = actual() === total - 1;
+  };
+  const mover = (paso) =>
+    carrusel.scrollTo({
+      left: (actual() + paso) * carrusel.clientWidth,
+      behavior: sinMovimiento ? 'auto' : 'smooth',
+    });
+
+  anterior.addEventListener('click', () => mover(-1));
+  siguiente.addEventListener('click', () => mover(1));
+  carrusel.addEventListener('scroll', actualizar, { passive: true });
+  carrusel.after(control);
+  actualizar();
+});
+
+// 4. Trayectoria: llega hasta la fecha de hoy y se dibuja al entrar en pantalla
 const linea = document.querySelector('.linea');
 const hoy = new Date();
 const anioDecimal = hoy.getFullYear() + (hoy.getMonth() + hoy.getDate() / 31) / 12;
