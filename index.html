@@ -16,7 +16,7 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Al cambiar el CSS o el JS, subir el número de ?v= para que nadie vea la versión vieja -->
-    <link rel="stylesheet" href="css/styles.css?v=6" />
+    <link rel="stylesheet" href="css/styles.css?v=7" />
     <script src="js/main.js?v=5" defer></script>
   </head>
   <body>
@@ -88,10 +88,8 @@
         </div>
       </section>
 
-      <!-- 2. Proyectos. Cada <li class="pieza"> de color es un lugar libre. Para llenarlo:
-           foto o diseño: <li class="pieza retrato"><img src="img/..." alt="Qué se ve" loading="lazy" /></li>
-           video: copiar el de Master Lab.
-           Formatos: vertical (9:16), retrato (4:5), cuadrada (1:1). -->
+      <!-- 2. Proyectos. Para sumar una pieza, copiar el <li> de un video o de un carrusel.
+           Formatos: vertical (9:16), retrato (4:5), cuadrada (1:1), horizontal (16:9). -->
       <section class="proyectos" id="proyectos">
         <h2>Proyectos</h2>
 
@@ -134,13 +132,33 @@
           <div class="datos">
             <h3>Kadmel</h3>
             <p>Indumentaria vintage y circular<br />Desde finales de 2019</p>
-            <p>Mi propia marca. Acá empecé a trabajar con redes.</p>
+            <p>Mi propia marca, hoy digital. Acá empecé a trabajar con redes.</p>
             <a class="con-icono" href="https://www.instagram.com/kadmel.sf/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@kadmel.sf</span></a>
           </div>
-          <ul class="piezas">
-            <li class="pieza retrato blanco"><span>Foto</span></li>
-            <li class="pieza vertical verde"><span>Reel</span></li>
-            <li class="pieza cuadrada blanco"><span>Publicación</span></li>
+          <ul class="piezas con-material amplias">
+            <li class="pieza vertical">
+              <video
+                src="videos/kadmel-feria.mp4"
+                poster="img/kadmel-feria.webp"
+                aria-label="Reel de Kadmel: invitación a una feria americana en Santa Fe"
+                controls playsinline preload="none"
+              ></video>
+            </li>
+            <li class="pieza retrato">
+              <div class="carrusel" tabindex="0" role="group" aria-label="Carrusel de Kadmel para un evento">
+                <img src="img/kadmel-carrusel-1.webp" alt="Ya nadie se viste diferente" loading="lazy" />
+                <img src="img/kadmel-carrusel-2.webp" alt="¿No estás cansad@? Comprás siempre lo mismo con mala calidad porque es lo más barato" loading="lazy" />
+                <img src="img/kadmel-carrusel-3.webp" alt="¡Basta! No des más vueltas" loading="lazy" />
+              </div>
+            </li>
+            <li class="pieza horizontal">
+              <video
+                src="videos/kadmel-volvio.mp4"
+                poster="img/kadmel-volvio.webp"
+                aria-label="Video de Kadmel: “Hola chicos, Kadmel volvió”"
+                controls playsinline preload="none"
+              ></video>
+            </li>
           </ul>
         </article>
 
@@ -180,7 +198,6 @@
           </ul>
         </article>
 
-        <!-- Vinopolis: no agregar piezas hasta tener la autorización. -->
         <article class="proyecto" id="vinopolis">
           <div class="datos">
             <h3>Vinopolis</h3>
@@ -188,10 +205,57 @@
             <p>Filmación, diseños y testimonios.</p>
             <a class="con-icono" href="https://www.instagram.com/vinopolisdelicatessen/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@vinopolisdelicatessen</span></a>
           </div>
-          <ul class="piezas">
-            <li class="pieza cuadrada rosa"><span>Publicación</span></li>
-            <li class="pieza vertical verde"><span>Reel</span></li>
-            <li class="pieza vertical chica verde"><span>Historia</span></li>
+          <ul class="piezas con-material amplias">
+            <li class="pieza vertical">
+              <video
+                src="videos/vinopolis-cana-con-ruda.mp4"
+                poster="img/vinopolis-cana-con-ruda.webp"
+                aria-label="Reel de Vinopolis: por qué se toma caña con ruda el 1 de agosto"
+                controls playsinline preload="none"
+              ></video>
+            </li>
+            <li class="pieza vertical">
+              <video
+                src="videos/vinopolis-degustacion.mp4"
+                poster="img/vinopolis-degustacion.webp"
+                aria-label="Reel de Vinopolis: invitación a una degustación"
+                controls playsinline preload="none"
+              ></video>
+            </li>
+            <li class="pieza vertical">
+              <video
+                src="videos/vinopolis-trapiche.mp4"
+                poster="img/vinopolis-trapiche.webp"
+                aria-label="Reel de Vinopolis: degustación de bodega Trapiche"
+                controls playsinline preload="none"
+              ></video>
+            </li>
+            <li class="pieza vertical">
+              <video
+                src="videos/vinopolis-proxima-degustacion.mp4"
+                poster="img/vinopolis-proxima-degustacion.webp"
+                aria-label="Video de Vinopolis: anuncio de una degustación con fecha, sommelier y precio"
+                controls playsinline preload="none"
+              ></video>
+            </li>
+          </ul>
+        </article>
+
+        <article class="proyecto encargo" id="mundo-yoga">
+          <div class="datos">
+            <h3>Mundo Yoga</h3>
+            <p>Trabajo por encargo</p>
+            <p>Un video corto para recordar un encuentro, armado con las fotos del día.</p>
+          </div>
+          <ul class="piezas una">
+            <li class="pieza vertical">
+              <video
+                src="videos/mundo-yoga-encuentro.mp4"
+                poster="img/mundo-yoga-encuentro.webp"
+                aria-label="Video de Mundo Yoga: fotos de un encuentro de yoga y un saludo de Navidad"
+                controls playsinline preload="none"
+              ></video>
+            </li>
           </ul>
         </article>
       </section>
@@ -238,7 +302,7 @@
       <section class="sobre-mi" id="sobre-mi">
         <div class="historia">
           <img
-            src="img/camila.webp" width="600" height="750" loading="lazy"
+            src="img/camila.webp?v=2" width="728" height="910" loading="lazy"
             alt="Camila sentada frente a un micrófono, con anteojos y camisa azul, junto a una notebook"
           />
           <div>

@@ -340,6 +340,10 @@ a:hover {
   background: var(--rosa);
 }
 
+.encargo {
+  background: var(--verde);
+}
+
 .datos h3 {
   font: 600 var(--t-grande) / 1 var(--titulos);
   letter-spacing: -0.03em;
@@ -370,6 +374,16 @@ a:hover {
 
 .cuadrada {
   aspect-ratio: 1;
+}
+
+/* Proyecto con una sola pieza */
+.una {
+  max-width: 19rem;
+}
+
+.horizontal {
+  flex-grow: 16;
+  aspect-ratio: 16 / 9;
 }
 
 .chica {
@@ -699,11 +713,27 @@ a:hover {
     grid-template-columns: 1fr 1fr;
   }
 
+  .con-material .horizontal {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .una {
+    width: 60%;
+  }
+
   .con-material .retrato,
   .con-material .cuadrada {
     grid-column: 1 / -1;
     order: 1;
     margin-top: 2.75rem;
+  }
+
+  /* Si hay un video horizontal, el carrusel va al lado del vertical. */
+  .con-material:has(.horizontal) .retrato {
+    grid-column: auto;
+    order: 0;
+    margin-top: 0;
   }
 
   .encabezado nav {
@@ -778,6 +808,15 @@ a:hover {
   .piezas {
     justify-self: end;
     width: min(100%, 58rem, 95svh);
+  }
+
+  /* Cuatro videos, o uno horizontal: necesitan más ancho para verse a la misma escala. */
+  .amplias {
+    width: min(100%, 72rem, 128svh);
+  }
+
+  .una {
+    width: min(100%, 19rem, 32svh);
   }
 
   .servicio-video {
