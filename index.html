@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- index.html: portfolio de Camila Villarroel -->
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camila Villarroel, creadora audiovisual y community manager</title>
+    <meta name="description" content="Camila Villarroel filma, edita y publica contenido para redes de comercios, profesionales y emprendimientos." />
+    <!-- Borrador: borrar esta línea cuando el sitio esté aprobado, para que aparezca en Google -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:title" content="Camila Villarroel, creadora audiovisual y community manager" />
+    <meta property="og:description" content="Filma, edita y publica contenido para redes de comercios, profesionales y emprendimientos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta name="theme-color" content="#fbfaf9" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+
+    <header class="encabezado">
+      <a class="nombre" href="./">Camila Villarroel</a>
+      <nav aria-label="Principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <!-- 1. Inicio -->
+      <section class="inicio">
+        <div class="presentacion">
+          <h1>Filmo, edito y publico contenido para tu negocio</h1>
+          <p class="bajada">
+            Soy Camila Villarroel, creadora audiovisual y community manager. Trabajo con comercios,
+            profesionales y emprendimientos que quieren estar en redes y no saben por dónde empezar.
+          </p>
+          <div class="acciones">
+            <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20">Escribime por WhatsApp</a>
+            <a class="boton" href="#proyectos">Ver proyectos</a>
+          </div>
+        </div>
+
+        <!-- Para poner un reel, reemplazar el <p> de cada cuadro por:
+             <video src="videos/nombre.mp4" poster="img/nombre.webp" aria-label="Qué se ve en el video"
+                    controls muted playsinline preload="none"></video> -->
+        <div class="cuadros">
+          <div class="cuadro rosa"><p>Acá va un reel</p></div>
+          <div class="cuadro verde"><p>Acá va un reel</p></div>
+        </div>
+      </section>
+
+      <!-- 2. Trayectoria. --desde y --hasta son años decimales: 2026.5 es julio de 2026.
+           Sin --hasta, el proyecto sigue activo. -->
+      <section class="trayectoria" id="proyectos">
+        <h2>Empecé con mi propia marca. Desde 2023 trabajo para otras.</h2>
+
+        <div class="linea">
+          <div class="regla" aria-hidden="true">
+            <span style="--desde: 2020">2020</span>
+            <span style="--desde: 2021">2021</span>
+            <span style="--desde: 2022">2022</span>
+            <span style="--desde: 2023">2023</span>
+            <span style="--desde: 2024">2024</span>
+            <span style="--desde: 2025">2025</span>
+            <span style="--desde: 2026">2026</span>
+          </div>
+
+          <div class="pista pista-propia">
+            <h3>Marca propia</h3>
+            <ul>
+              <li style="--desde: 2019.8">
+                <div class="ficha">
+                  <strong>Kadmel</strong>
+                  <span>Indumentaria vintage y circular</span>
+                  <span>Desde finales de 2019</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pista">
+            <h3>Clientes</h3>
+            <ul>
+              <!-- Vinopolis: falta confirmar el mes de cierre -->
+              <li class="cierre-aproximado" style="--desde: 2023; --hasta: 2026.5">
+                <div class="ficha">
+                  <strong>Vinopolis</strong>
+                  <span>Vinoteca</span>
+                  <span>2023 a 2026</span>
+                </div>
+              </li>
+              <li style="--desde: 2025">
+                <div class="ficha ficha-derecha">
+                  <strong>IORL</strong>
+                  <span>Clínica de otorrinolaringología</span>
+                  <span>Desde 2025</span>
+                </div>
+              </li>
+              <li style="--desde: 2026.5">
+                <div class="ficha ficha-derecha">
+                  <strong>Master Lab</strong>
+                  <span>Laboratorio fotográfico</span>
+                  <span>Desde julio de 2026</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Contacto -->
+    <footer class="contacto" id="contacto">
+      <h2>Contame qué necesitás</h2>
+      <p>Un video, un diseño o alguien que se ocupe de tus redes todos los meses.</p>
+      <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20">Escribime por WhatsApp</a>
+      <ul>
+        <li><a href="https://www.instagram.com/camilavillarroel.cm/">@camilavillarroel.cm</a></li>
+        <li><a href="mailto:camilavillarroel316@gmail.com">camilavillarroel316@gmail.com</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

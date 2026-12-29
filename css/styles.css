@@ -1,0 +1,366 @@
+/* styles.css: estilos del portfolio de Camila Villarroel */
+
+@font-face {
+  font-family: 'Funnel Display';
+  src: url('../fonts/funnel-display.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Funnel Sans';
+  src: url('../fonts/funnel-sans.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  /* 1. Color. */
+  --blanco: #fbfaf9;
+  --negro: #1c1a19;
+  --gris: #625d5a;
+  --linea: #dedad7;
+  --rosa: #ffcfe2;
+  --verde: #cdd98d;
+  --naranja: #f33f0a; /* Texto encima: siempre --negro. Nunca texto chico naranja. */
+
+  /* 2. Tipografía */
+  --titulos: 'Funnel Display', system-ui, sans-serif;
+  --texto: 'Funnel Sans', system-ui, sans-serif;
+  --t-chico: 0.9375rem;
+  --t-base: 1.125rem;
+  --t-medio: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --t-grande: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --t-enorme: clamp(2.75rem, 1.2rem + 6.4vw, 7rem);
+
+  /* 3. Espacio */
+  --margen: clamp(1.25rem, 4vw, 4rem);
+  --seccion: clamp(5rem, 11vw, 10rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font: 400 var(--t-base) / 1.5 var(--texto);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--titulos);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--t-grande);
+  line-height: 1.05;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--negro);
+  outline-offset: 3px;
+}
+
+.saltar {
+  position: absolute;
+  left: var(--margen);
+  top: -5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--negro);
+  color: var(--blanco);
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 4. Encabezado */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem var(--margen);
+}
+
+.encabezado a {
+  text-decoration: none;
+}
+
+.encabezado a:hover {
+  text-decoration: underline;
+}
+
+.encabezado nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+/* 5. Botones. El naranja se reserva para WhatsApp. */
+.boton {
+  display: inline-block;
+  padding: 0.875rem 1.5rem;
+  border: 2px solid var(--negro);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton-whatsapp {
+  background: var(--naranja);
+  border-color: var(--naranja);
+}
+
+.boton:hover {
+  background: var(--negro);
+  border-color: var(--negro);
+  color: var(--blanco);
+}
+
+/* 6. Inicio */
+.inicio {
+  display: grid;
+  gap: 3rem;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--margen) 0;
+}
+
+.inicio h1 {
+  font-size: var(--t-enorme);
+  line-height: 0.95;
+}
+
+.bajada {
+  max-width: 34rem;
+  margin-top: 2rem;
+  font-size: var(--t-medio);
+  line-height: 1.4;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* El segundo cuadro es más chico: dos planos, no una grilla. */
+.cuadros {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+/* 7. Cuadro 9:16, la unidad visual del sitio */
+.cuadro {
+  aspect-ratio: 9 / 16;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: var(--t-chico);
+}
+
+.rosa {
+  background: var(--rosa);
+}
+
+.verde {
+  background: var(--verde);
+}
+
+.cuadro video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 8. Trayectoria: línea de tiempo de un editor de video.
+   Cada elemento recibe --desde y --hasta en años decimales desde el HTML. */
+.trayectoria {
+  padding: var(--seccion) var(--margen);
+}
+
+.trayectoria h2 {
+  max-width: 20ch;
+}
+
+.linea {
+  --inicio: 2019.5;
+  --hoy: 2027; /* main.js lo reemplaza por la fecha actual */
+  --total: calc(var(--hoy) - var(--inicio));
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-right: 3px solid var(--naranja); /* Cabezal: marca el presente */
+}
+
+.regla {
+  position: relative;
+  height: 2rem;
+  border-bottom: 1px solid var(--linea);
+  color: var(--gris);
+  font-size: var(--t-chico);
+}
+
+.regla span {
+  position: absolute;
+  left: calc((var(--desde) - var(--inicio)) / var(--total) * 100%);
+  height: 100%;
+  padding-left: 0.375rem;
+  border-left: 1px solid var(--linea);
+}
+
+.pista {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.pista h3 {
+  color: var(--gris);
+  font-size: var(--t-chico);
+  font-weight: 400;
+}
+
+.pista li {
+  --hasta: var(--hoy);
+  position: relative;
+  margin-top: 1rem;
+  padding-bottom: 3.5rem;
+}
+
+/* El clip */
+.pista li::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc((var(--desde) - var(--inicio)) / var(--total) * 100%);
+  width: calc((var(--hasta) - var(--desde)) / var(--total) * 100%);
+  height: 3.5rem;
+  background: var(--verde);
+}
+
+.pista-propia li::after {
+  background: var(--rosa);
+}
+
+/* Cierre sin mes confirmado: el clip no termina en un corte limpio. */
+.pista .cierre-aproximado::after {
+  border-right: 3px dashed var(--negro);
+}
+
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin-left: calc((var(--desde) - var(--inicio)) / var(--total) * 100%);
+  padding-bottom: 0.5rem;
+  font-size: var(--t-chico);
+}
+
+/* Proyectos recientes: el texto no entra a la derecha del inicio del clip. */
+.ficha-derecha {
+  justify-content: flex-end;
+  margin-left: 0;
+  padding-right: 0.75rem;
+}
+
+.ficha strong {
+  font: 600 var(--t-medio) / 1.3 var(--titulos);
+}
+
+/* 9. Contacto */
+.contacto {
+  padding: var(--seccion) var(--margen);
+  background: var(--rosa);
+}
+
+.contacto p {
+  max-width: 34rem;
+  margin: 1rem 0 2rem;
+  font-size: var(--t-medio);
+}
+
+.contacto ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 3rem;
+}
+
+/* 10. Pantallas */
+@media (max-width: 40rem) {
+  .regla span:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .inicio {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .presentacion {
+    align-self: center;
+  }
+
+  .cuadros {
+    width: 100%;
+    max-width: 34rem;
+    justify-self: end;
+  }
+}

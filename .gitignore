@@ -1,0 +1,11 @@
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Datos personales: el CV tiene domicilio y teléfonos de terceros
+*.pdf
+*.docx
+
+# Material sin procesar ni autorizar (videos originales, exports de Canva)
+/material-original/
