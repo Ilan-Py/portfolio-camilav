@@ -579,6 +579,20 @@ a:hover {
 }
 
 @media (min-width: 60rem) {
+  /* En escritorio los tamaños dependen también del alto de la pantalla (svh),
+     para que el inicio y cada proyecto entren completos en una notebook. */
+  :root {
+    --t-enorme: clamp(3rem, min(5.2vw, 10.5svh), 6rem);
+    --t-grande: clamp(2rem, min(3.4vw, 6.5svh), 3.25rem);
+    --t-medio: clamp(1.125rem, min(1.5vw, 3svh), 1.5rem);
+    --seccion: clamp(4.5rem, 13svh, 8rem);
+  }
+
+  .bajada,
+  .acciones {
+    margin-top: clamp(1.25rem, 3.5svh, 2rem);
+  }
+
   /* El rosa sube por detrás del menú hasta el borde de la pantalla. */
   .encabezado {
     position: absolute;
@@ -593,18 +607,18 @@ a:hover {
 
   .presentacion {
     align-self: center;
-    padding-block: 6rem 3rem;
+    padding-block: 5rem 2rem;
   }
 
   .visor {
     grid-template-columns: auto;
-    padding-block: 5.5rem 1rem;
+    padding-block: 5rem 0.75rem;
   }
 
   .visor video {
     width: auto;
-    height: min(calc(100svh - 16rem), 42rem);
-    min-height: 24rem;
+    height: min(calc(100svh - 14.5rem), 42rem);
+    min-height: 20rem;
   }
 
   .tira {
@@ -614,10 +628,12 @@ a:hover {
   .proyecto {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     align-items: end;
+    padding-block: clamp(2.5rem, 7svh, 4.5rem);
   }
 
   .piezas {
-    max-width: 58rem;
+    justify-self: end;
+    width: min(100%, 58rem, 95svh);
   }
 
   .servicio-video {
@@ -625,12 +641,20 @@ a:hover {
     align-items: end;
   }
 
+  .servicio-video h3 {
+    font-size: clamp(6rem, min(15vw, 32svh), 14rem);
+  }
+
   .servicios-resto {
     grid-template-columns: 1fr 1fr;
   }
 
+  .historia img {
+    width: min(26rem, 52svh);
+  }
+
   .historia {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    grid-template-columns: auto minmax(0, 1fr);
     gap: clamp(2rem, 6vw, 6rem);
     align-items: end;
   }
