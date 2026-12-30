@@ -2,7 +2,7 @@
 
 Sitio de Camila Villarroel, creadora audiovisual y community manager en Santa Fe. Su objetivo es conseguir clientes nuevos mostrando trabajo real.
 
-**Estado:** borrador 0.2. Están todas las secciones. En Proyectos, los bloques de color son lugares libres para material. Los textos son provisorios.
+**Estado:** borrador 0.5, con todos los proyectos cargados. Falta la aprobación final de Camila.
 
 HTML y CSS, sin dependencias ni compilación. Para verlo, abrir `index.html` en el navegador o usar Live Server.
 
@@ -32,14 +32,14 @@ Queda en https://ilan-py.github.io/portfolio-camilav/ y se actualiza con cada pu
 ```
 index.html      La página y sus contenidos
 css/styles.css  Tokens de diseño y estilos
-js/main.js      Reel del inicio y línea de tiempo
+js/main.js      Reel del inicio, piezas en grande y línea de tiempo
 fonts/          Funnel Display y Funnel Sans (licencia OFL)
 img/, videos/   Material autorizado
 ```
 
 ## Reglas del proyecto
 
-- No se publica ninguna pieza sin autorización. Vinopolis está pendiente; IORL pide aviso previo.
+- No se publica ninguna pieza sin autorización. IORL pide aviso previo.
 - El CV no se sube: tiene el domicilio de Camila y teléfonos de terceros. `.gitignore` excluye los PDF.
 - No se agregan métricas, testimonios ni experiencia sin respaldo.
 - El sitio lleva `noindex` hasta que Camila lo apruebe. Se quita en `index.html`.

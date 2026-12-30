@@ -70,21 +70,39 @@ document.addEventListener(
   true,
 );
 
-// 3. Carruseles: también se pueden deslizar con el dedo o con el teclado
-document.querySelectorAll('.carrusel').forEach((carrusel) => {
+// 3. Pieza en grande. Sin JavaScript, el enlace abre el archivo directamente.
+const detalle = document.querySelector('.detalle');
+const media = detalle.querySelector('.detalle-media');
+const WHATSAPP = 'https://wa.me/5493425488386?text=';
+
+const crearVideo = (enlace, titulo) => {
+  const video = document.createElement('video');
+  Object.assign(video, { src: enlace.href, controls: true, autoplay: true, playsInline: true });
+  video.poster = enlace.querySelector('img').src;
+  video.setAttribute('aria-label', titulo);
+  return [video];
+};
+
+const crearCarrusel = (plantilla, titulo) => {
+  const carrusel = document.createElement('div');
+  carrusel.className = 'carrusel';
+  carrusel.tabIndex = 0;
+  carrusel.setAttribute('role', 'group');
+  carrusel.setAttribute('aria-label', titulo);
+  carrusel.append(plantilla.content.cloneNode(true));
+
   const total = carrusel.children.length;
   const control = document.createElement('div');
   control.className = 'pasar';
   control.innerHTML = `
     <button type="button" aria-label="Placa anterior"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
-    <span class="cuenta"></span>
+    <span></span>
     <button type="button" aria-label="Placa siguiente"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>`;
   const [anterior, siguiente] = control.querySelectorAll('button');
-  const cuenta = control.querySelector('.cuenta');
 
-  const actual = () => Math.round(carrusel.scrollLeft / carrusel.clientWidth);
+  const actual = () => Math.round(carrusel.scrollLeft / (carrusel.clientWidth || 1));
   const actualizar = () => {
-    cuenta.textContent = `${actual() + 1}/${total}`;
+    control.querySelector('span').textContent = `${actual() + 1} de ${total}`;
     anterior.disabled = actual() === 0;
     siguiente.disabled = actual() === total - 1;
   };
@@ -97,9 +115,41 @@ document.querySelectorAll('.carrusel').forEach((carrusel) => {
   anterior.addEventListener('click', () => mover(-1));
   siguiente.addEventListener('click', () => mover(1));
   carrusel.addEventListener('scroll', actualizar, { passive: true });
-  carrusel.after(control);
   actualizar();
+  return [carrusel, control];
+};
+
+document.querySelectorAll('.pieza').forEach((pieza) => {
+  const enlace = pieza.querySelector('a');
+  enlace.addEventListener('click', (evento) => {
+    if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+    evento.preventDefault();
+
+    const titulo = pieza.querySelector('strong').textContent;
+    const plantilla = pieza.querySelector('template');
+    const texto = (selector, contenido) => {
+      detalle.querySelector(selector).textContent = contenido;
+    };
+    const proyecto = pieza.closest('.proyecto').querySelector('h3').textContent;
+    texto('.detalle-proyecto', `${proyecto}, ${pieza.querySelector('.tipo').textContent.toLowerCase()}`);
+    texto('h2', titulo);
+    texto('.detalle-descripcion', pieza.querySelector('.descripcion').textContent);
+    texto('.detalle-rol strong', pieza.querySelector('.rol').textContent);
+    detalle.querySelector('.boton').href =
+      WHATSAPP + encodeURIComponent(`Hola Camila, vi "${titulo}" en tu portfolio y quiero algo así para `);
+
+    reel.pause();
+    detalle.showModal();
+    detalle.scrollTop = 0;
+    media.replaceChildren(...(plantilla ? crearCarrusel(plantilla, titulo) : crearVideo(enlace, titulo)));
+  });
 });
+
+detalle.querySelector('.cerrar').addEventListener('click', () => detalle.close());
+detalle.addEventListener('click', ({ target }) => {
+  if (target === detalle) detalle.close(); // Clic en el fondo
+});
+detalle.addEventListener('close', () => media.replaceChildren());
 
 // 4. Trayectoria: llega hasta la fecha de hoy y se dibuja al entrar en pantalla
 const linea = document.querySelector('.linea');

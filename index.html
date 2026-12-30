@@ -16,12 +16,12 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Al cambiar el CSS o el JS, subir el número de ?v= para que nadie vea la versión vieja -->
-    <link rel="stylesheet" href="css/styles.css?v=7" />
-    <script src="js/main.js?v=5" defer></script>
+    <link rel="stylesheet" href="css/styles.css?v=8" />
+    <script src="js/main.js?v=6" defer></script>
   </head>
   <body>
     <!-- Íconos: se usan con <svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg> -->
-    <svg hidden>
+    <svg class="oculto" aria-hidden="true">
       <symbol id="icono-mensaje" viewBox="0 0 24 24">
         <path d="M3 4h18v13H11l-5 4v-4H3z" />
         <path d="M7.5 9h9M7.5 12.5h6" />
@@ -33,6 +33,9 @@
       <symbol id="icono-correo" viewBox="0 0 24 24">
         <path d="M3 5h18v14H3z" />
         <path d="m3 6.5 9 7 9-7" />
+      </symbol>
+      <symbol id="icono-play" viewBox="0 0 24 24">
+        <path d="M7 4.5v15l12-7.5z" />
       </symbol>
     </svg>
 
@@ -54,8 +57,9 @@
         <div class="presentacion">
           <h1>Filmo, edito y publico contenido para tu negocio</h1>
           <p class="bajada">
-            Soy Camila Villarroel, creadora audiovisual y community manager. Trabajo con comercios,
-            profesionales y emprendimientos que quieren estar en redes y no saben por dónde empezar.
+            Soy Camila Villarroel, creadora audiovisual y community manager. Me ocupo de todo el
+            proceso, desde el guion hasta la publicación, para comercios, profesionales y
+            emprendimientos que quieren comunicar mejor lo que hacen.
           </p>
           <div class="acciones">
             <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Escribime por WhatsApp</a>
@@ -88,7 +92,8 @@
         </div>
       </section>
 
-      <!-- 2. Proyectos. Para sumar una pieza, copiar el <li> de un video o de un carrusel.
+      <!-- 2. Proyectos. Cada <li class="pieza"> se abre en grande con su descripción y su rol.
+           Para sumar una, copiar el <li> de un video o de un carrusel.
            Formatos: vertical (9:16), retrato (4:5), cuadrada (1:1), horizontal (16:9). -->
       <section class="proyectos" id="proyectos">
         <h2>Proyectos</h2>
@@ -96,34 +101,51 @@
         <article class="proyecto" id="master-lab">
           <div class="datos">
             <h3>Master Lab</h3>
-            <p>Laboratorio fotográfico<br />Desde julio de 2026</p>
-            <p>Filmación, diseños y testimonios.</p>
-            <a class="con-icono" href="https://www.instagram.com/masterlab.sf/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@masterlab.sf</span></a>
+            <p class="meta">Laboratorio fotográfico<br />Desde julio de 2026</p>
+            <p>Reels para fechas especiales y publicaciones que muestran, uno por uno, los servicios del laboratorio: impresiones, cuadros, álbumes y restauración de fotos.</p>
+            <a class="boton boton-chico" href="https://www.instagram.com/masterlab.sf/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg>@masterlab.sf</a>
           </div>
-          <ul class="piezas con-material">
+          <ul class="piezas">
             <li class="pieza vertical">
-              <video
-                src="videos/master-lab-regalo-para-mama.mp4"
-                poster="img/master-lab-regalo-para-mama.webp"
-                aria-label="Reel de Master Lab: ideas de regalo para el Día de la Madre"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/master-lab-regalo-para-mama.mp4">
+                <span class="portada">
+                  <img src="img/master-lab-regalo-para-mama.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Reel</span>
+                <strong>¿Qué regalarle a mamá?</strong>
+              </a>
+              <p class="descripcion" hidden>Ideas de regalo para el Día de la Madre con productos del local: fotos impresas, álbumes y cuadros.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
             <li class="pieza retrato">
-              <div class="carrusel" tabindex="0" role="group" aria-label="Carrusel de Master Lab sobre restauración de fotos">
-                <img src="img/master-lab-carrusel-1.webp" alt="Antes y después de una foto familiar rota: “Llegan los primeros besos”" loading="lazy" />
-                <img src="img/master-lab-carrusel-2.webp" alt="Foto de una abuela con su nieta y un bebé, antes y después de restaurarla" loading="lazy" />
-                <img src="img/master-lab-carrusel-3.webp" alt="Foto de una familia con dos hijas, antes y después de restaurarla" loading="lazy" />
-                <img src="img/master-lab-carrusel-4.webp" alt="Cierre: Master Lab restaura fotos rotas o descoloridas" loading="lazy" />
-              </div>
+              <a href="img/master-lab-carrusel-1.webp">
+                <span class="portada">
+                  <img src="img/master-lab-carrusel-1.webp" alt="" loading="lazy" />
+                </span>
+                <span class="tipo">Carrusel, 4 placas</span>
+                <strong>Fotos restauradas</strong>
+              </a>
+              <p class="descripcion" hidden>El antes y el después de fotos familiares dañadas, para dar a conocer el servicio de restauración.</p>
+              <p class="rol" hidden>Diseño y textos</p>
+              <template>
+                <img src="img/master-lab-carrusel-1.webp" alt="Antes y después de una foto familiar rota: “Llegan los primeros besos”" />
+                <img src="img/master-lab-carrusel-2.webp" alt="Foto de una abuela con su nieta y un bebé, antes y después de restaurarla" />
+                <img src="img/master-lab-carrusel-3.webp" alt="Foto de una familia con dos hijas, antes y después de restaurarla" />
+                <img src="img/master-lab-carrusel-4.webp" alt="Cierre: Master Lab restaura fotos rotas o descoloridas" />
+              </template>
             </li>
             <li class="pieza vertical">
-              <video
-                src="videos/master-lab-dia-del-fotografo.mp4?v=3"
-                poster="img/master-lab-concurso.webp?v=2"
-                aria-label="Reel de Master Lab: concurso por el Día del Fotógrafo"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/master-lab-dia-del-fotografo.mp4?v=3">
+                <span class="portada">
+                  <img src="img/master-lab-concurso.webp?v=2" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Reel</span>
+                <strong>Concurso del Día del Fotógrafo</strong>
+              </a>
+              <p class="descripcion" hidden>Lanzamiento de un concurso fotográfico. Presenta el premio y explica cómo participar en menos de 30 segundos.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
           </ul>
         </article>
@@ -131,33 +153,50 @@
         <article class="proyecto propio" id="kadmel">
           <div class="datos">
             <h3>Kadmel</h3>
-            <p>Indumentaria vintage y circular<br />Desde finales de 2019</p>
-            <p>Mi propia marca, hoy digital. Acá empecé a trabajar con redes.</p>
-            <a class="con-icono" href="https://www.instagram.com/kadmel.sf/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@kadmel.sf</span></a>
+            <p class="meta">Indumentaria vintage y circular<br />Desde finales de 2019</p>
+            <p>Mi propio emprendimiento, hoy digital. Con Kadmel aprendí a manejar redes desde el lugar de quien tiene un negocio: comunicar la marca, promocionar eventos y responderles a los clientes.</p>
+            <a class="boton boton-chico" href="https://www.instagram.com/kadmel.sf/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg>@kadmel.sf</a>
           </div>
-          <ul class="piezas con-material amplias">
+          <ul class="piezas amplias">
             <li class="pieza vertical">
-              <video
-                src="videos/kadmel-feria.mp4"
-                poster="img/kadmel-feria.webp"
-                aria-label="Reel de Kadmel: invitación a una feria americana en Santa Fe"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/kadmel-feria.mp4">
+                <span class="portada">
+                  <img src="img/kadmel-feria.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Reel</span>
+                <strong>Feria americana</strong>
+              </a>
+              <p class="descripcion" hidden>Invitación a una jornada de liquidación con ferias invitadas, comida y música en vinilo.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
             <li class="pieza retrato">
-              <div class="carrusel" tabindex="0" role="group" aria-label="Carrusel de Kadmel para un evento">
-                <img src="img/kadmel-carrusel-1.webp" alt="Ya nadie se viste diferente" loading="lazy" />
-                <img src="img/kadmel-carrusel-2.webp" alt="¿No estás cansad@? Comprás siempre lo mismo con mala calidad porque es lo más barato" loading="lazy" />
-                <img src="img/kadmel-carrusel-3.webp" alt="¡Basta! No des más vueltas" loading="lazy" />
-              </div>
+              <a href="img/kadmel-carrusel-1.webp">
+                <span class="portada">
+                  <img src="img/kadmel-carrusel-1.webp" alt="" loading="lazy" />
+                </span>
+                <span class="tipo">Carrusel, 3 placas</span>
+                <strong>Ya nadie se viste diferente</strong>
+              </a>
+              <p class="descripcion" hidden>Campaña para un evento de la marca: tres placas tipográficas contra la ropa que se repite.</p>
+              <p class="rol" hidden>Diseño y textos</p>
+              <template>
+                <img src="img/kadmel-carrusel-1.webp" alt="Ya nadie se viste diferente" />
+                <img src="img/kadmel-carrusel-2.webp" alt="¿No estás cansad@? Comprás siempre lo mismo con mala calidad porque es lo más barato" />
+                <img src="img/kadmel-carrusel-3.webp" alt="¡Basta! No des más vueltas" />
+              </template>
             </li>
             <li class="pieza horizontal">
-              <video
-                src="videos/kadmel-volvio.mp4"
-                poster="img/kadmel-volvio.webp"
-                aria-label="Video de Kadmel: “Hola chicos, Kadmel volvió”"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/kadmel-volvio.mp4">
+                <span class="portada">
+                  <img src="img/kadmel-volvio.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Video horizontal</span>
+                <strong>Kadmel volvió</strong>
+              </a>
+              <p class="descripcion" hidden>El regreso de la marca a las redes, con imágenes de sus ferias.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
           </ul>
         </article>
@@ -165,35 +204,52 @@
         <article class="proyecto" id="iorl">
           <div class="datos">
             <h3>IORL</h3>
-            <p>Clínica de otorrinolaringología<br />Desde 2025</p>
-            <p>Filmación, diseños y testimonios.</p>
-            <a class="con-icono" href="https://www.instagram.com/iorlsantafe/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@iorlsantafe</span></a>
+            <p class="meta">Clínica de otorrinolaringología<br />Desde 2025</p>
+            <p>Contenido de salud en lenguaje simple. Las profesionales de la clínica responden en video las dudas más comunes, y los carruseles separan los mitos de la información confiable.</p>
+            <a class="boton boton-chico" href="https://www.instagram.com/iorlsantafe/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg>@iorlsantafe</a>
           </div>
-          <ul class="piezas con-material">
+          <ul class="piezas">
             <li class="pieza vertical">
-              <video
-                src="videos/iorl-uso-del-hisopo.mp4"
-                poster="img/iorl-uso-del-hisopo.webp"
-                aria-label="Reel de IORL: una médica explica por qué no usar hisopos en el oído"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/iorl-uso-del-hisopo.mp4">
+                <span class="portada">
+                  <img src="img/iorl-uso-del-hisopo.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Reel</span>
+                <strong>¿Usás hisopos?</strong>
+              </a>
+              <p class="descripcion" hidden>Una profesional explica qué pasa con la cera cuando se usan hisopos y cómo secar los oídos sin lastimarlos.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
             <li class="pieza cuadrada">
-              <div class="carrusel" tabindex="0" role="group" aria-label="Carrusel de IORL sobre mitos de la congestión nasal">
-                <img src="img/iorl-carrusel-1.webp" alt="Mitos sobre la congestión nasal" loading="lazy" />
-                <img src="img/iorl-carrusel-2.webp" alt="Mito: si tengo la nariz tapada es un resfrío. Verdad: también puede ser alergia, sinusitis u otra afección" loading="lazy" />
-                <img src="img/iorl-carrusel-3.webp" alt="Mito: las gotas se pueden usar sin límite. Verdad: el uso excesivo puede empeorar la congestión" loading="lazy" />
-                <img src="img/iorl-carrusel-4.webp" alt="Mito: la congestión desaparece sola. Verdad: si persiste, hay que consultar" loading="lazy" />
-                <img src="img/iorl-carrusel-5.webp" alt="Cierre: no te autodiagnostiques, agendá una cita" loading="lazy" />
-              </div>
+              <a href="img/iorl-carrusel-1.webp">
+                <span class="portada">
+                  <img src="img/iorl-carrusel-1.webp" alt="" loading="lazy" />
+                </span>
+                <span class="tipo">Carrusel, 5 placas</span>
+                <strong>Mitos sobre la congestión nasal</strong>
+              </a>
+              <p class="descripcion" hidden>Tres creencias frecuentes y lo que dicen los especialistas, con invitación a pedir turno.</p>
+              <p class="rol" hidden>Diseño y textos</p>
+              <template>
+                <img src="img/iorl-carrusel-1.webp" alt="Mitos sobre la congestión nasal" />
+                <img src="img/iorl-carrusel-2.webp" alt="Mito: si tengo la nariz tapada es un resfrío. Verdad: también puede ser alergia, sinusitis u otra afección" />
+                <img src="img/iorl-carrusel-3.webp" alt="Mito: las gotas se pueden usar sin límite. Verdad: el uso excesivo puede empeorar la congestión" />
+                <img src="img/iorl-carrusel-4.webp" alt="Mito: la congestión desaparece sola. Verdad: si persiste, hay que consultar" />
+                <img src="img/iorl-carrusel-5.webp" alt="Cierre: no te autodiagnostiques, agendá una cita" />
+              </template>
             </li>
             <li class="pieza vertical">
-              <video
-                src="videos/iorl-no-escuchas-bien.mp4"
-                poster="img/iorl-no-escuchas-bien.webp"
-                aria-label="Reel de IORL: una médica explica qué es la hipoacusia"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/iorl-no-escuchas-bien.mp4">
+                <span class="portada">
+                  <img src="img/iorl-no-escuchas-bien.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Reel</span>
+                <strong>¿Sentís que no escuchás bien?</strong>
+              </a>
+              <p class="descripcion" hidden>Qué es la hipoacusia, a quiénes puede afectar y cuándo conviene consultar.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
           </ul>
         </article>
@@ -201,60 +257,80 @@
         <article class="proyecto" id="vinopolis">
           <div class="datos">
             <h3>Vinopolis</h3>
-            <p>Vinoteca<br />2023 a 2026</p>
-            <p>Filmación, diseños y testimonios.</p>
-            <a class="con-icono" href="https://www.instagram.com/vinopolisdelicatessen/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg><span><span class="oculto">Instagram: </span>@vinopolisdelicatessen</span></a>
+            <p class="meta">Vinoteca<br />2023 a 2026</p>
+            <p>Videos para presentar productos, convocar a las degustaciones y transmitir el ambiente del local.</p>
+            <a class="boton boton-chico" href="https://www.instagram.com/vinopolisdelicatessen/"><svg class="icono" aria-hidden="true"><use href="#icono-camara" /></svg>@vinopolisdelicatessen</a>
           </div>
-          <ul class="piezas con-material amplias">
+          <ul class="piezas amplias">
             <li class="pieza vertical">
-              <video
-                src="videos/vinopolis-cana-con-ruda.mp4"
-                poster="img/vinopolis-cana-con-ruda.webp"
-                aria-label="Reel de Vinopolis: por qué se toma caña con ruda el 1 de agosto"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/vinopolis-cana-con-ruda.mp4">
+                <span class="portada">
+                  <img src="img/vinopolis-cana-con-ruda.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Reel</span>
+                <strong>Caña con ruda</strong>
+              </a>
+              <p class="descripcion" hidden>El origen de la tradición del 1 de agosto, contado desde el local para vender un producto de temporada.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
             <li class="pieza vertical">
-              <video
-                src="videos/vinopolis-degustacion.mp4"
-                poster="img/vinopolis-degustacion.webp"
-                aria-label="Reel de Vinopolis: invitación a una degustación"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/vinopolis-degustacion.mp4">
+                <span class="portada">
+                  <img src="img/vinopolis-degustacion.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Reel</span>
+                <strong>Noche de degustación</strong>
+              </a>
+              <p class="descripcion" hidden>Invitación a una degustación que muestra cómo se vive: la mesa, las copas y la gente.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
             <li class="pieza vertical">
-              <video
-                src="videos/vinopolis-trapiche.mp4"
-                poster="img/vinopolis-trapiche.webp"
-                aria-label="Reel de Vinopolis: degustación de bodega Trapiche"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/vinopolis-trapiche.mp4">
+                <span class="portada">
+                  <img src="img/vinopolis-trapiche.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Reel</span>
+                <strong>Degustación de Trapiche</strong>
+              </a>
+              <p class="descripcion" hidden>Convocatoria a una noche con bodega invitada: qué día es, qué incluye y por qué ir.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
             <li class="pieza vertical">
-              <video
-                src="videos/vinopolis-proxima-degustacion.mp4"
-                poster="img/vinopolis-proxima-degustacion.webp"
-                aria-label="Video de Vinopolis: anuncio de una degustación con fecha, sommelier y precio"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/vinopolis-proxima-degustacion.mp4">
+                <span class="portada">
+                  <img src="img/vinopolis-proxima-degustacion.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Historia</span>
+                <strong>Próxima degustación</strong>
+              </a>
+              <p class="descripcion" hidden>Anuncio con la información siempre a la vista: bodega, sommelier, fecha y precio.</p>
+              <p class="rol" hidden>Guion, filmación y edición</p>
             </li>
           </ul>
         </article>
 
-        <article class="proyecto encargo" id="mundo-yoga">
+        <article class="proyecto encargo" id="freelance">
           <div class="datos">
-            <h3>Mundo Yoga</h3>
-            <p>Trabajo por encargo</p>
-            <p>Un video corto para recordar un encuentro, armado con las fotos del día.</p>
+            <h3>Freelance</h3>
+            <p class="meta">Trabajos por encargo</p>
+            <p>Videos y piezas sueltas para quienes necesitan algo puntual, sin un plan mensual. También trabajo con el material que me pasa el cliente.</p>
           </div>
           <ul class="piezas una">
             <li class="pieza vertical">
-              <video
-                src="videos/mundo-yoga-encuentro.mp4"
-                poster="img/mundo-yoga-encuentro.webp"
-                aria-label="Video de Mundo Yoga: fotos de un encuentro de yoga y un saludo de Navidad"
-                controls playsinline preload="none"
-              ></video>
+              <a href="videos/mundo-yoga-encuentro.mp4">
+                <span class="portada">
+                  <img src="img/mundo-yoga-encuentro.webp" alt="" loading="lazy" />
+                  <svg class="icono" aria-hidden="true"><use href="#icono-play" /></svg>
+                </span>
+                <span class="tipo">Video con fotos</span>
+                <strong>Mundo Yoga</strong>
+              </a>
+              <p class="descripcion" hidden>Video de recuerdo de un encuentro de yoga. Reúne las fotos del día y cierra con un saludo de Navidad para la comunidad.</p>
+              <p class="rol" hidden>Edición</p>
             </li>
           </ul>
         </article>
@@ -264,33 +340,58 @@
       <section class="servicios" id="servicios">
         <h2>Qué puedo hacer por vos</h2>
 
-        <div class="servicio-video">
-          <h3>Video</h3>
-          <div>
-            <p>Voy a tu negocio, filmo y te entrego el video listo para publicar.</p>
-            <ul>
-              <li>Filmación</li>
-              <li>Edición de reels y videos cortos</li>
+        <div class="paneles">
+          <div class="panel panel-video">
+            <h3>Video</h3>
+            <div>
+              <p>Escribo el guion, voy a tu negocio, filmo y edito. Si ya tenés material, lo edito a distancia.</p>
+              <ul>
+              <li>Reels y videos cortos</li>
               <li>Testimonios de clientes</li>
-            </ul>
-            <a class="boton" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20video%20para%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Consultar por un video</a>
+              <li>Promociones, eventos y fechas especiales</li>
+              <li>Edición de tus propias filmaciones</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel panel-diseno">
+            <h3>Diseño</h3>
+            <div>
+              <p>Piezas con el estilo de tu marca y los textos ya escritos, listas para publicar.</p>
+              <ul>
+              <li>Publicaciones y carruseles</li>
+              <li>Historias</li>
+              <li>Flyers y piezas para redes</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel panel-redes">
+            <h3>Gestión</h3>
+            <div>
+              <p>Me ocupo de tus cuentas en el día a día, también de la gente que te escribe.</p>
+              <ul>
+              <li>Estrategia y calendario mensual</li>
+              <li>Publicación y programación</li>
+              <li>Respuesta a mensajes y consultas</li>
+              <li>Análisis de estadísticas</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="servicios-resto">
+        <div class="modalidades">
           <div>
-            <h3>Tus redes, todos los meses</h3>
+            <h3>Todos los meses</h3>
             <p>
-              Armo el calendario, diseño las publicaciones e historias, escribo los textos, publico,
-              respondo mensajes y reviso las estadísticas.
+              Un plan que combina video, diseño y gestión según lo que necesite tu negocio. Ideal si
+              estás empezando en redes o no tenés tiempo para ocuparte.
             </p>
             <a class="con-icono" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20el%20plan%20mensual%20para%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Consultar por un plan mensual</a>
           </div>
           <div>
-            <h3>Trabajos por encargo</h3>
+            <h3>Por trabajo</h3>
             <p>
-              ¿Ya tenés las filmaciones? Te edito el video a distancia. También diseño flyers,
-              historias y piezas para redes.
+              Un reel, una edición o un diseño puntual, sin compromiso mensual. La edición y el diseño
+              los hago a distancia.
             </p>
             <a class="con-icono" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20trabajo%20puntual%3A%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Consultar por un trabajo</a>
           </div>
@@ -308,13 +409,19 @@
           <div>
             <h2>Empecé con mi propia marca. Desde 2023 trabajo para otras.</h2>
             <p>
-              A finales de 2019 arranqué con Kadmel, mi emprendimiento de indumentaria vintage y
-              circular. Fue mi primera experiencia con redes.
+              A finales de 2019 creé Kadmel, mi emprendimiento de indumentaria vintage y circular, y
+              aprendí a comunicarlo en redes. Desde 2023 ofrezco esa experiencia como servicio
+              profesional. Trabajé con una vinoteca, una clínica y un laboratorio fotográfico: tres
+              rubros muy distintos, cada uno con su propio lenguaje.
             </p>
             <p>
-              Después empecé a hacerlo para otros negocios: una vinoteca, una clínica y un laboratorio
-              fotográfico. Me ocupo de planificar, diseñar y publicar, pero lo que más me distingue es
-              el video.
+              Mi especialidad es el video. Escribo el guion, filmo en el lugar y edito, así la idea
+              del principio llega hasta la pieza final. Lo complemento con diseño, planificación
+              mensual y atención de mensajes.
+            </p>
+            <p>
+              Me formé en Fundamentos de Marketing Digital con Google y trabajo con CapCut, Canva y
+              Meta Business Suite.
             </p>
           </div>
         </div>
@@ -400,5 +507,20 @@
         </li>
       </ul>
     </footer>
+
+    <!-- Pieza en grande: main.js la completa con los datos del <li> elegido -->
+    <dialog class="detalle" aria-labelledby="detalle-titulo" closedby="any">
+      <div class="detalle-media"></div>
+      <div class="detalle-texto">
+        <p class="detalle-proyecto"></p>
+        <h2 id="detalle-titulo"></h2>
+        <p class="detalle-descripcion"></p>
+        <p class="detalle-rol"><span>Mi trabajo</span><strong></strong></p>
+        <a class="boton boton-whatsapp"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Quiero algo así</a>
+      </div>
+      <button type="button" class="cerrar" aria-label="Cerrar">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+      </button>
+    </dialog>
   </body>
 </html>
