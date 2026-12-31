@@ -14,10 +14,10 @@
     <meta property="og:locale" content="es_AR" />
     <meta name="theme-color" content="#fbfaf9" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Al cambiar el CSS o el JS, subir el número de ?v= para que nadie vea la versión vieja -->
-    <link rel="stylesheet" href="css/styles.css?v=8" />
-    <script src="js/main.js?v=6" defer></script>
+    <link rel="stylesheet" href="css/styles.css?v=10" />
+    <script src="js/main.js?v=7" defer></script>
   </head>
   <body>
     <!-- Íconos: se usan con <svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg> -->
@@ -33,6 +33,9 @@
       <symbol id="icono-correo" viewBox="0 0 24 24">
         <path d="M3 5h18v14H3z" />
         <path d="m3 6.5 9 7 9-7" />
+      </symbol>
+      <symbol id="flor" viewBox="0 0 100 100">
+        <g><circle cx="80.4" cy="56.2" r="19.5"/><circle cx="59.9" cy="79.4" r="19.5"/><circle cx="29.5" cy="73.2" r="19.5"/><circle cx="19.6" cy="43.8" r="19.5"/><circle cx="40.1" cy="20.6" r="19.5"/><circle cx="70.5" cy="26.8" r="19.5"/><circle cx="50" cy="50" r="30"/></g>
       </symbol>
       <symbol id="icono-play" viewBox="0 0 24 24">
         <path d="M7 4.5v15l12-7.5z" />
@@ -54,12 +57,19 @@
     <main id="contenido">
       <!-- 1. Inicio: vista previa y línea de tiempo, como en un editor de video -->
       <section class="inicio">
-        <div class="presentacion">
-          <h1>Filmo, edito y publico contenido para tu negocio</h1>
+        <div class="presentacion parche">
+          <ul class="etiquetas" aria-label="Qué hago">
+            <li class="etiqueta">Guion</li>
+            <li class="etiqueta">Filmación</li>
+            <li class="etiqueta">Edición</li>
+            <li class="etiqueta">Redes</li>
+          </ul>
+          <h1>Hola, soy Camila</h1>
+          <p class="lema">Filmo, edito y publico contenido para tu negocio.</p>
           <p class="bajada">
-            Soy Camila Villarroel, creadora audiovisual y community manager. Me ocupo de todo el
-            proceso, desde el guion hasta la publicación, para comercios, profesionales y
-            emprendimientos que quieren comunicar mejor lo que hacen.
+            Soy creadora audiovisual y community manager en Santa Fe. Me ocupo de todo el proceso,
+            desde el guion hasta la publicación, para comercios, profesionales y emprendimientos que
+            quieren comunicar mejor lo que hacen.
           </p>
           <div class="acciones">
             <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Escribime por WhatsApp</a>
@@ -67,23 +77,28 @@
           </div>
         </div>
 
-        <figure class="visor">
-          <video
-            id="reel"
-            src="videos/master-lab-dia-del-fotografo.mp4?v=3"
-            poster="img/master-lab-portada.webp?v=2"
-            aria-label="Reel de Master Lab por el Día del Fotógrafo: un presentador recorre el local y anuncia un concurso"
-            width="576" height="1024"
-            muted loop playsinline preload="metadata"
-          ></video>
-          <figcaption>
-            <span>Reel para Master Lab</span>
-            <span class="controles" hidden>
-              <button type="button" id="reel-sonido">Activar sonido</button>
-              <button type="button" id="reel-pausa">Reproducir</button>
-            </span>
-          </figcaption>
-        </figure>
+        <div class="escena">
+          <figure class="visor">
+            <video
+              id="reel"
+              src="videos/master-lab-dia-del-fotografo.mp4?v=3"
+              poster="img/master-lab-portada.webp?v=2"
+              aria-label="Reel de Master Lab por el Día del Fotógrafo: un presentador recorre el local y anuncia un concurso"
+              width="720" height="1280"
+              muted loop playsinline preload="metadata"
+            ></video>
+            <figcaption>
+              <span>Reel para Master Lab</span>
+              <span class="controles" hidden>
+                <button type="button" id="reel-sonido">Activar sonido</button>
+                <button type="button" id="reel-pausa">Reproducir</button>
+              </span>
+            </figcaption>
+          </figure>
+          <div class="retrato-flor">
+            <img src="img/camila-retrato.webp" width="520" height="520" alt="Camila Villarroel, con anteojos y camisa azul" />
+          </div>
+        </div>
 
         <!-- main.js arma acá los fotogramas -->
         <div class="tira" hidden>
@@ -96,10 +111,10 @@
            Para sumar una, copiar el <li> de un video o de un carrusel.
            Formatos: vertical (9:16), retrato (4:5), cuadrada (1:1), horizontal (16:9). -->
       <section class="proyectos" id="proyectos">
-        <h2>Proyectos</h2>
+        <h2><svg class="flor" aria-hidden="true"><use href="#flor" /><circle cx="50%" cy="50%" r="16%" /></svg>Mis proyectos</h2>
 
         <article class="proyecto" id="master-lab">
-          <div class="datos">
+          <div class="datos parche">
             <h3>Master Lab</h3>
             <p class="meta">Laboratorio fotográfico<br />Desde julio de 2026</p>
             <p>Reels para fechas especiales y publicaciones que muestran, uno por uno, los servicios del laboratorio: impresiones, cuadros, álbumes y restauración de fotos.</p>
@@ -151,7 +166,7 @@
         </article>
 
         <article class="proyecto propio" id="kadmel">
-          <div class="datos">
+          <div class="datos parche">
             <h3>Kadmel</h3>
             <p class="meta">Indumentaria vintage y circular<br />Desde finales de 2019</p>
             <p>Mi propio emprendimiento, hoy digital. Con Kadmel aprendí a manejar redes desde el lugar de quien tiene un negocio: comunicar la marca, promocionar eventos y responderles a los clientes.</p>
@@ -201,8 +216,8 @@
           </ul>
         </article>
 
-        <article class="proyecto" id="iorl">
-          <div class="datos">
+        <article class="proyecto liso" id="iorl">
+          <div class="datos parche">
             <h3>IORL</h3>
             <p class="meta">Clínica de otorrinolaringología<br />Desde 2025</p>
             <p>Contenido de salud en lenguaje simple. Las profesionales de la clínica responden en video las dudas más comunes, y los carruseles separan los mitos de la información confiable.</p>
@@ -255,7 +270,7 @@
         </article>
 
         <article class="proyecto" id="vinopolis">
-          <div class="datos">
+          <div class="datos parche">
             <h3>Vinopolis</h3>
             <p class="meta">Vinoteca<br />2023 a 2026</p>
             <p>Videos para presentar productos, convocar a las degustaciones y transmitir el ambiente del local.</p>
@@ -314,7 +329,7 @@
         </article>
 
         <article class="proyecto encargo" id="freelance">
-          <div class="datos">
+          <div class="datos parche">
             <h3>Freelance</h3>
             <p class="meta">Trabajos por encargo</p>
             <p>Videos y piezas sueltas para quienes necesitan algo puntual, sin un plan mensual. También trabajo con el material que me pasa el cliente.</p>
@@ -338,10 +353,10 @@
 
       <!-- 3. Servicios -->
       <section class="servicios" id="servicios">
-        <h2>Qué puedo hacer por vos</h2>
+        <h2><svg class="flor" aria-hidden="true"><use href="#flor" /><circle cx="50%" cy="50%" r="16%" /></svg>Qué puedo hacer por vos</h2>
 
         <div class="paneles">
-          <div class="panel panel-video">
+          <div class="panel parche panel-video">
             <h3>Video</h3>
             <div>
               <p>Escribo el guion, voy a tu negocio, filmo y edito. Si ya tenés material, lo edito a distancia.</p>
@@ -353,7 +368,7 @@
               </ul>
             </div>
           </div>
-          <div class="panel panel-diseno">
+          <div class="panel parche panel-diseno">
             <h3>Diseño</h3>
             <div>
               <p>Piezas con el estilo de tu marca y los textos ya escritos, listas para publicar.</p>
@@ -364,7 +379,7 @@
               </ul>
             </div>
           </div>
-          <div class="panel panel-redes">
+          <div class="panel parche panel-redes">
             <h3>Gestión</h3>
             <div>
               <p>Me ocupo de tus cuentas en el día a día, también de la gente que te escribe.</p>
@@ -481,11 +496,13 @@
       </section>
     </main>
 
-    <!-- 3. Contacto -->
+    <!-- 5. Contacto -->
     <footer class="contacto" id="contacto">
-      <h2>Contame qué necesitás</h2>
-      <p>Un video, un diseño o alguien que se ocupe de tus redes todos los meses.</p>
-      <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Escribime por WhatsApp</a>
+      <div class="parche invitacion">
+        <h2>Contame qué necesitás</h2>
+        <p>Un video, un diseño o alguien que se ocupe de tus redes todos los meses.</p>
+        <a class="boton boton-whatsapp" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20"><svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>Escribime por WhatsApp</a>
+      </div>
       <ul class="vias">
         <li>
           <a href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20">
@@ -507,6 +524,12 @@
         </li>
       </ul>
     </footer>
+
+    <!-- Flor flotante: aparece al dejar atrás el inicio -->
+    <a class="flotante" href="https://wa.me/5493425488386?text=Hola%20Camila%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20" aria-label="Escribime por WhatsApp">
+      <svg class="flor" aria-hidden="true"><use href="#flor" /></svg>
+      <svg class="icono" aria-hidden="true"><use href="#icono-mensaje" /></svg>
+    </a>
 
     <!-- Pieza en grande: main.js la completa con los datos del <li> elegido -->
     <dialog class="detalle" aria-labelledby="detalle-titulo" closedby="any">

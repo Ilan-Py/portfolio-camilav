@@ -168,3 +168,14 @@ if (!sinMovimiento) {
     { threshold: 0.3 },
   ).observe(linea);
 }
+
+// 5. Flor flotante: se esconde en el inicio y en Contacto, donde ya hay un botón de WhatsApp
+const flotante = document.querySelector('.flotante');
+const conBoton = new Set();
+const vigia = new IntersectionObserver((entradas) => {
+  entradas.forEach(({ target, isIntersecting }) =>
+    isIntersecting ? conBoton.add(target) : conBoton.delete(target),
+  );
+  flotante.classList.toggle('oculta', conBoton.size > 0);
+});
+[document.querySelector('.inicio'), document.querySelector('.contacto')].forEach((s) => vigia.observe(s));
